@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple graph with $m$ edges and no isolated vertices.",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ G : SimpleGraph (Fin v), (∀ u, ∃ w, G.Adj u w) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $m=\\binom{n}{2}+t$ with $0\\le t<n$.",
+      "id": "edge-count-and-remainder",
+      "lean_fragment": "  ∀ (m n t v : ℕ), t < n → m = n.choose 2 + t →\n    ∀ G : SimpleGraph (Fin v), (∀ u, ∃ w, G.Adj u w) →\n      G.edgeSet.ncard = m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "在完全图 $K_n$ 中加入一个新顶点，使它恰与 $K_n$ 内的 $t$ 个顶点相邻，所得图记为 $H$。",
+      "id": "near-complete-comparison-graph",
+      "lean_fragment": "private def nearCompleteAdj (n t : ℕ) : Option (Fin n) → Option (Fin n) → Prop\n  | some u, some v => u ≠ v\n  | none, some v => v.val < t\n  | some u, none => u.val < t\n  | none, none => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $t=0$, the newly added vertex of $H$ is isolated.",
+      "id": "isolated-added-vertex",
+      "lean_fragment": "  | none, some v => v.val < t\n  | some u, none => u.val < t\n  | none, none => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy uses distinct vertices and preserves edges. Extra edges among those vertices are allowed.",
+      "id": "monochromatic-copy",
+      "lean_fragment": "∃ f : V ↪ Fin N, ∀ u v : V, A u v → C.Adj (f u) (f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对有限简单图 $X$，$R(X)$ 是最小的正整数 $N$，使得 $K_N$ 的每种红蓝边染色都含有 $X$ 的单色副本。",
+      "id": "positive-two-color-ramsey-number",
+      "lean_fragment": "  sInf {N : ℕ | 0 < N ∧ ∀ C : SimpleGraph (Fin N),\n    containsGraphEdges A C ∨ containsGraphEdges A Cᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is\n$$R(G)\\le R(H)$$\nfor every such $G$ and every such edge count?",
+      "id": "universal-inequality-and-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m n t v : ℕ), t < n → m = n.choose 2 + t →\n    ∀ G : SimpleGraph (Fin v), (∀ u, ∃ w, G.Adj u w) →\n      G.edgeSet.ncard = m →\n      twoColorRamseyNumber G.Adj ≤ twoColorRamseyNumber (nearCompleteAdj n t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65bac149f3be6ff264f5562e918e114a0b11c285",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the universal comparison with its exact range. A verified refutation can use a two-edge matching and a three-vertex path to settle that comparison.",
+      "credit": "Paul Erdős and Ronald L. Graham proposed the underlying comparison. Thomas F. Bloom records the precise all-edge-count formulation. Sarosh Adenwalla and StijnC documented the two-edge counterexample. Cockayne and Lorimer proved the general matching formula.",
+      "motivation": "A fixed number of edges can be concentrated in a clique or spread across a matching. The question asks whether a clique with one added vertex always forces the largest two-color Ramsey number among the graphs being compared.",
+      "statement": "Let $G$ be a finite simple graph with $m$ edges and no isolated vertices. Write $m=\\binom{n}{2}+t$ with $0\\le t<n$. Form $H$ from the complete graph $K_n$ by adding a new vertex adjacent to exactly $t$ vertices of $K_n$. Is\n$$R(G)\\le R(H)$$\nfor every such $G$ and every such edge count?",
+      "title": "Do near-complete graphs maximize the Ramsey number for a fixed edge count?"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确了全称比较的定义和边数范围。两边匹配与三顶点路径给出可供形式化验证的反例。",
+      "credit": "埃尔德什与格雷厄姆提出了这项比较。托马斯·布卢姆记录了适用于所有合规边数的表述。萨罗什·阿登瓦拉和 StijnC 记录了两边反例，科凯恩和洛里默证明了匹配的一般公式。",
+      "motivation": "给定条数的边可以集中成团，也可以分散成匹配。这项猜想问在这些图之间比较双色 Ramsey 数时，在团上添加一个顶点能否总给出上界。",
+      "statement": "设 $G$ 是有 $m$ 条边且没有孤立顶点的有限简单图。将 $m$ 写成 $m=\\binom{n}{2}+t$，其中 $0\\le t<n$。在完全图 $K_n$ 中加入一个新顶点，使它恰与 $K_n$ 内的 $t$ 个顶点相邻，所得图记为 $H$。对每个这样的边数和图 $G$，以下不等式是否成立？\n$$R(G)\\le R(H)$$",
+      "title": "给定边数时，近完全图的 Ramsey 数最大吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-012514-FBEA-NearCompleteGraphsMaximizeRamseyNumbers",
+  "review_scope": {
+    "boundary_cases": "n 为零不满足 t<n。m 为零迫使 n 为一、t 为零且 G 为空图，比较为一不超过二。m 为一时单边图与添孤立顶点图的数值分别为二和三。",
+    "correspondence": {
+      "conclusion": "冻结目标的正向结论是任意合规实例的 G 的 Ramsey 数不超过 H。证明该命题给出肯定回答，证明其否定给出否定回答。一个严格反向的合规实例足以推出否定。",
+      "correspondence": "双语稿和管理回读都保留完整条件与不等式。指定 KaTeX 0.19.1 严格渲染了英题面 10 处、中题面 11 处及两种假设各 8 处公式。",
+      "definitions": "顶点单射保边刻画普通子图。简单图及其补图恰好是完全图的两种边色。正自然数上的 sInf 取最小可行宿主阶数。",
+      "hypotheses": "自然数量化保证非负，严格余数界及两个边数等式与双语题面逐项对应。比较图 G 逐点有邻点，构造图 H 允许零余数时的孤立点。",
+      "reviewer": "site-review-eNElsJvUrhX0biByuTZpGYAzrWrgtElZ_Z3xCmeVu_s",
+      "scope": "准入范围是 Bloom 主句的无阈值双色是非题。1975 年多色三角数边问题和最快增长问句，以及固定上游的最终成立版本，各有不同量词和验收范围。",
+      "source_statement": "Bloom 第 545 题 2025 年 12 月 2 日版主句问所有合规边数和无孤立点 G 的双色近完全图比较。UCSD 第 10 题提供明确构造，1984 年第 11 页记录原始猜想表述。"
+    },
+    "dependencies": "固定文件仅导入 Mathlib，使用有限顶点类型、嵌入、简单图补图、边集基数和自然数下确界。有限 Ramsey 定理保证所用最小值存在。",
+    "domains": "m、n、t、v 和 N 都是自然数。G 通过 Fin v 覆盖全部有限简单图的同构类，H 的顶点型为 Option (Fin n)，N 的取值须为正。",
+    "nonvacuity": "m 为二时取 n 为二、t 为一，三顶点路径和四顶点两边匹配均满足边数与无孤立点条件。后者产生反向严格不等式。",
+    "preparer": "site-publication-65bac149f3be6ff264f5562e918e114a0b11c285",
+    "reviewer": "site-review-eNElsJvUrhX0biByuTZpGYAzrWrgtElZ_Z3xCmeVu_s",
+    "source_sha256": "8969bf78e8b6e840c47927155e1ce2860be65fb170bbdf6d9c76a92fde1725c1",
+    "target_digest": "8122bfe62c4edb7f147577863438852543d6f2af5d123c99b2e42336b548a3f3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "UC San Diego Erdős graph problem collection, Ramsey Theory problem 10, Conjecture, near-complete construction in the More generally paragraph. The precise range is the main statement of Erdős Problem 545.",
+    "path": "README.md",
+    "prior_credit": "Adenwalla and StijnC documented the two-edge counterexample. LouisD documented further matching counterexamples. Cockayne and Lorimer determined the matching Ramsey numbers. Sudakov proved the exponential upper bound in the square root of the edge count.",
+    "revision": "65bac149f3be6ff264f5562e918e114a0b11c285",
+    "sha256": "8969bf78e8b6e840c47927155e1ce2860be65fb170bbdf6d9c76a92fde1725c1"
+  },
+  "source_digest": "8969bf78e8b6e840c47927155e1ce2860be65fb170bbdf6d9c76a92fde1725c1",
+  "sources": {
+    "README.md": {
+      "sha256": "8969bf78e8b6e840c47927155e1ce2860be65fb170bbdf6d9c76a92fde1725c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def containsGraphEdges {V : Type} {N : ℕ}\n    (A : V → V → Prop) (C : SimpleGraph (Fin N)) : Prop :=\n  ∃ f : V ↪ Fin N, ∀ u v : V, A u v → C.Adj (f u) (f v)\n\nprivate noncomputable def twoColorRamseyNumber {V : Type}\n    (A : V → V → Prop) : ℕ :=\n  sInf {N : ℕ | 0 < N ∧ ∀ C : SimpleGraph (Fin N),\n    containsGraphEdges A C ∨ containsGraphEdges A Cᶜ}\n\nprivate def nearCompleteAdj (n t : ℕ) : Option (Fin n) → Option (Fin n) → Prop\n  | some u, some v => u ≠ v\n  | none, some v => v.val < t\n  | some u, none => u.val < t\n  | none, none => False\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m n t v : ℕ), t < n → m = n.choose 2 + t →\n    ∀ G : SimpleGraph (Fin v), (∀ u, ∃ w, G.Adj u w) →\n      G.edgeSet.ncard = m →\n      twoColorRamseyNumber G.Adj ≤ twoColorRamseyNumber (nearCompleteAdj n t)\n",
+    "state": "preparing",
+    "target_digest": "8122bfe62c4edb7f147577863438852543d6f2af5d123c99b2e42336b548a3f3"
+  },
+  "target_id": "proposition"
+}

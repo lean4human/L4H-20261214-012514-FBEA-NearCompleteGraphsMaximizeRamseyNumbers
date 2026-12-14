@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8122bfe62c4edb7f147577863438852543d6f2af5d123c99b2e42336b548a3f3",
-      "source": {
-        "revision": "65bac149f3be6ff264f5562e918e114a0b11c285",
-        "path": "README.md",
-        "sha256": "8969bf78e8b6e840c47927155e1ce2860be65fb170bbdf6d9c76a92fde1725c1",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "UC San Diego Erdős graph problem collection, Ramsey Theory problem 10, Conjecture, near-complete construction in the More generally paragraph. The precise range is the main statement of Erdős Problem 545.",
-        "prior_credit": "Adenwalla and StijnC documented the two-edge counterexample. LouisD documented further matching counterexamples. Cockayne and Lorimer determined the matching Ramsey numbers. Sudakov proved the exponential upper bound in the square root of the edge count."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite simple graph with $m$ edges and no isolated vertices. Write $m=\\binom{n}{2}+t$ with $0\\le t<n$. Form $H$ from the complete graph $K_n$ by adding a new vertex adjacent to exactly $t$ vertices of $K_n$. Is\n$$R(G)\\le R(H)$$\nfor every such $G$ and every such edge count?",
@@ -36,7 +23,44 @@
           "title": "给定边数时，近完全图的 Ramsey 数最大吗？",
           "value": "形式化固定了 Ramsey 数比较中的边数范围。任一合规边数上的反例都能回答这项全称提问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 为零不满足 t<n。m 为零迫使 n 为一、t 为零且 G 为空图，比较为一不超过二。m 为一时单边图与添孤立顶点图的数值分别为二和三。",
+        "correspondence": {
+          "conclusion": "冻结目标的正向结论是任意合规实例的 G 的 Ramsey 数不超过 H。证明该命题给出肯定回答，证明其否定给出否定回答。一个严格反向的合规实例足以推出否定。",
+          "correspondence": "双语稿和管理回读都保留完整条件与不等式。指定 KaTeX 0.19.1 严格渲染了英题面 10 处、中题面 11 处及两种假设各 8 处公式。",
+          "definitions": "顶点单射保边刻画普通子图。简单图及其补图恰好是完全图的两种边色。正自然数上的 sInf 取最小可行宿主阶数。",
+          "hypotheses": "自然数量化保证非负，严格余数界及两个边数等式与双语题面逐项对应。比较图 G 逐点有邻点，构造图 H 允许零余数时的孤立点。",
+          "reviewer": "site-review-eNElsJvUrhX0biByuTZpGYAzrWrgtElZ_Z3xCmeVu_s",
+          "scope": "准入范围是 Bloom 主句的无阈值双色是非题。1975 年多色三角数边问题和最快增长问句，以及固定上游的最终成立版本，各有不同量词和验收范围。",
+          "source_statement": "Bloom 第 545 题 2025 年 12 月 2 日版主句问所有合规边数和无孤立点 G 的双色近完全图比较。UCSD 第 10 题提供明确构造，1984 年第 11 页记录原始猜想表述。"
+        },
+        "dependencies": "固定文件仅导入 Mathlib，使用有限顶点类型、嵌入、简单图补图、边集基数和自然数下确界。有限 Ramsey 定理保证所用最小值存在。",
+        "domains": "m、n、t、v 和 N 都是自然数。G 通过 Fin v 覆盖全部有限简单图的同构类，H 的顶点型为 Option (Fin n)，N 的取值须为正。",
+        "evidence": {
+          "audit_sha256": "9c4b9685a4b79f1572afb09a73f22530150c243ba1aa4f2c18e411b0df261930",
+          "owner_pull_request": 1,
+          "proposal_sha256": "69f78ba54b1719931619f78888d6d41775fc486c7b3075bf4b6a199311f1d678"
+        },
+        "nonvacuity": "m 为二时取 n 为二、t 为一，三顶点路径和四顶点两边匹配均满足边数与无孤立点条件。后者产生反向严格不等式。",
+        "preparer": "site-publication-65bac149f3be6ff264f5562e918e114a0b11c285",
+        "reviewer": "site-review-eNElsJvUrhX0biByuTZpGYAzrWrgtElZ_Z3xCmeVu_s",
+        "source_sha256": "8969bf78e8b6e840c47927155e1ce2860be65fb170bbdf6d9c76a92fde1725c1",
+        "target_digest": "8122bfe62c4edb7f147577863438852543d6f2af5d123c99b2e42336b548a3f3"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "UC San Diego Erdős graph problem collection, Ramsey Theory problem 10, Conjecture, near-complete construction in the More generally paragraph. The precise range is the main statement of Erdős Problem 545.",
+        "path": "README.md",
+        "prior_credit": "Adenwalla and StijnC documented the two-edge counterexample. LouisD documented further matching counterexamples. Cockayne and Lorimer determined the matching Ramsey numbers. Sudakov proved the exponential upper bound in the square root of the edge count.",
+        "revision": "65bac149f3be6ff264f5562e918e114a0b11c285",
+        "sha256": "8969bf78e8b6e840c47927155e1ce2860be65fb170bbdf6d9c76a92fde1725c1"
+      },
+      "state": "ready",
+      "target_digest": "8122bfe62c4edb7f147577863438852543d6f2af5d123c99b2e42336b548a3f3"
     }
   }
 }
