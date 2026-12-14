@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-012514-FBEA-NearCompleteGraphsMaximizeRamseyNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8122bfe62c4edb7f147577863438852543d6f2af5d123c99b2e42336b548a3f3",
+      "source": {
+        "revision": "a3b529b7a90ec4bd51bde20142ff7ec1db039197",
+        "path": "README.md",
+        "sha256": "7da2c4962bd93ab9051267c2ba51d29f44b37422042db0f4ce425831c525e665",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "UC San Diego Erdős graph problem collection, Ramsey Theory problem 10, Conjecture, near-complete construction in the More generally paragraph. The precise range is the main statement of Erdős Problem 545.",
+        "prior_credit": "Adenwalla and StijnC documented the two-edge counterexample. LouisD documented further matching counterexamples. Cockayne and Lorimer determined the matching Ramsey numbers. Sudakov proved the exponential upper bound in the square root of the edge count."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph with $m$ edges and no isolated vertices. Write $m=\\binom{n}{2}+t$ with $0\\le t<n$. Form $H$ from the complete graph $K_n$ by adding a new vertex adjacent to exactly $t$ vertices of $K_n$. Is\n$$R(G)\\le R(H)$$\nfor every such $G$ and every such edge count?",
+          "title": "Do near-complete graphs maximize the Ramsey number for a fixed edge count?",
+          "value": "The formal statement fixes the edge-count range of the comparison. A counterexample at one admissible edge count settles the universal question."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有 $m$ 条边且没有孤立顶点的有限简单图。将 $m$ 写成 $m=\\binom{n}{2}+t$，其中 $0\\le t<n$。在完全图 $K_n$ 中加入一个新顶点，使它恰与 $K_n$ 内的 $t$ 个顶点相邻，所得图记为 $H$。对每个这样的边数和图 $G$，以下不等式是否成立？\n$$R(G)\\le R(H)$$",
+          "title": "给定边数时，近完全图的 Ramsey 数最大吗？",
+          "value": "形式化固定了 Ramsey 数比较中的边数范围。任一合规边数上的反例都能回答这项全称提问。"
+        }
+      }
+    }
+  }
 }
