@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "当 v 为零时，全体顶点都有邻点的条件空真，此时边集为空。任意有顶点但无边的图会被该条件排除。",
+      "clause": "finite-simple-graphs",
+      "conclusion": "因此比较对象覆盖每个合规的有限简单图及其任意重标号，而且允许不连通图，两边匹配仍属于量词范围。",
+      "definitions": "任意有限顶点集都能双射到相应大小的 Fin v，沿双射搬运邻接可保持简单性、无序边数和单色可嵌入性。",
+      "dependencies": "该对应依赖 Mathlib 的 SimpleGraph 简单图约束、有限顶点集的重编号，以及邻接在图同构下保持的事实。",
+      "hypotheses": "SimpleGraph 内置邻接对称与无自环。逐点存在邻点恰好等于没有孤立顶点，这项限制仅施加于比较图 G。",
+      "nonvacuity": "四顶点上的两条互不相交的边使每个顶点各有一个邻点，并使 m 等于二，满足第 545 题的比较条件。",
+      "quantifiers": "外层的 v 遍历全部自然数。对任意给定 v，G 遍历 Fin v 上的所有简单图，每个顶点 u 都须存在可依赖于 u 的邻点 w。",
+      "scope_and_credit": "Bloom 第 545 题主句明确要求 G 没有孤立顶点。埃尔德什与格雷厄姆 1975 年第 526 页的多色比较未明列这项条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为零时没有合法 t。m 为零时唯一分解是 n 为一、t 为零。t 等于 n 已由严格余数界排除。",
+      "clause": "edge-count-and-remainder",
+      "conclusion": "满足等式及严格余数界的每个表示都进入同一比较。边数条件采用等号，因此不会把较少边数的比较图一并纳入。",
+      "definitions": "n.choose 2 是完全图的无序顶点对数。SimpleGraph.edgeSet 是无序边集，ncard 在此有限集上等于实际边数。",
+      "dependencies": "该对应依赖 Nat.choose 对无序二元子集的计数，以及有限无序边集的 Set.ncard。顶点邻接的两个方向不会重复计边。",
+      "hypotheses": "自然数类型给出 t 非负，t < n 给出严格余数界。两个等式将 G 的精确边数与二项式系数加余数绑定。",
+      "nonvacuity": "m 为二、n 为二、t 为一满足等式和严格余数界。三顶点路径和两边匹配都是该边数的比较实例。",
+      "quantifiers": "对所有自然数 m、n、t、v 分别量化。两个关于边数分解的条件先约束这些参数，边数等式随后约束每一个 G。",
+      "scope_and_credit": "冻结范围来自 Bloom 2025 年 12 月 2 日版第 545 题主句。UCSD 的推广文字写 t 不超过 n，且前面的三角数边条款写 n 至少为四。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t 为零时所有新边分支为假，none 仍为顶点。t 等于 n 减一时新顶点恰少一个团邻点，且仍满足严格余数界。",
+      "clause": "near-complete-comparison-graph",
+      "conclusion": "四个分支构成对称、无自环的邻接关系。所得图恰保留一个 n 阶团，并有 t 条新边，图同构类与邻点标签无关。",
+      "definitions": "some 标识 n 个团顶点，none 标识唯一新顶点。原有顶点两两邻接，新顶点仅连到编号小于 t 的原顶点。",
+      "dependencies": "Option 与 Fin 提供由原顶点和新顶点组成的有限类型。团顶点任意置换均保持原有边，同构保持 Ramsey 数。",
+      "hypotheses": "在 t 小于 n 时，Fin n 恰有 t 个编号小于 t 的成员。任意大小为 t 的邻点集都能通过重排团顶点得到。",
+      "nonvacuity": "n 为二、t 为一时，两个原顶点成边，新增顶点只连编号零的原顶点，三顶点上恰形成两条相接的边。",
+      "quantifiers": "每个合规的 n 和 t 确定一张比较图。两个顶点输入可各取团中的原顶点或新增顶点，四种组合都已定义。",
+      "scope_and_credit": "构造来自 UCSD 第 10 题的 More generally 段及 Bloom 主句。固定 Formal Conjectures 复现相同构造，其主定理另附充分大限定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m 为零时，比较图有两个孤立顶点，Ramsey 数为二。m 为一时，它由一条边和一个孤立顶点组成，Ramsey 数为三。",
+      "clause": "isolated-added-vertex",
+      "conclusion": "比较图按题面保留新顶点，单色副本的单射仍须给它一个独立像点。如在 m 为一时改用裸团，比较图的 Ramsey 数会从三变为二。",
+      "definitions": "自然数编号不可能小于零，所以新顶点与任一团顶点均不邻接。none 与自身同样无边，因而是孤立顶点。",
+      "dependencies": "零分支的判断依赖自然数严格序，以及副本映射是覆盖源图全部顶点的单射，即使某些顶点没有邻边。",
+      "hypotheses": "只要 n 为正就允许 t 为零，此时 m 等于 n 选二。定义没有要求对 H 再验证 G 的无孤立点前提。",
+      "nonvacuity": "m 为一、n 为二、t 为零时，单边图合规，且需要三个宿主顶点才能容纳比较图的全部顶点。",
+      "quantifiers": "t 等于零是所有合法参数中的一整支。无孤立点条件的作用域仅是所量化的 G，比较图 H 的顶点始终包括 none。",
+      "scope_and_credit": "Bloom 的构造要求加入一个顶点。冻结双语稿明确说明余数为零时该顶点孤立，1975 年的原比较对象则直接写作完全图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空源图的空嵌入自动保边。源图有孤立顶点时，单射仍为这些顶点保留不同像点，避免改变零余数比较。",
+      "clause": "monochromatic-copy",
+      "conclusion": "只要源图顶点均可被单射放置且所需边同色，就获得一个合规单色副本，所选顶点之间可以存在额外边。",
+      "definitions": "Lean 的 Function.Embedding 给出顶点单射，保边条件是单向蕴含。这正是可带额外边的普通子图副本。",
+      "dependencies": "对应只用顶点嵌入和邻接的基本语义。沿有限图同构对单射作复合，可保持所有原图边的颜色条件。",
+      "hypotheses": "嵌入定义被用于由简单图邻接或 nearCompleteAdj 给出的关系。对原图非邻接的顶点对没有附加的颜色要求。",
+      "nonvacuity": "在单色完全三角形中，两条相接的同色边给出三顶点路径副本。剩余的同色边不会妨碍保边单射。",
+      "quantifiers": "对每种选定的颜色都可另取一张嵌入。一个候选嵌入必须把源图的每对相邻顶点送到该颜色的邻接顶点。",
+      "scope_and_credit": "UCSD 的双色定义与 1975 年论文第 515 页都使用同构子图。冻结稿把普通副本允许额外边的惯例说明清楚。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "因显式要求正数，空图的数值为一。固定上游的 SimpleGraph.graphRamsey 没有这一正整数约束，空图约定可以不同。",
+      "clause": "positive-two-color-ramsey-number",
+      "conclusion": "有限 Ramsey 定理使合规 N 的集合非空，在自然数上 sInf 等于最小元，故两侧自然数都实现文字定义。",
+      "definitions": "C 记录红边，其简单图补图记录所有其余互异顶点对的蓝边。对所有 C 的析取等价于每种双色染色有一个单色副本。",
+      "dependencies": "有限 Ramsey 定理给出一个足够大的单色团，进而给出任一有限源图的单色保边嵌入。这里无需调用外部未证声明。",
+      "hypotheses": "sInf 只取满足 N 严格为正的候选值。应用中的源图都有限，且近完全邻接确实是对称无自环的图关系。",
+      "nonvacuity": "在 K3 的红蓝染色中，三条边至少有两条同色且相接，所以三顶点路径有具体上界三。少于三个宿主顶点无法注入。",
+      "quantifiers": "N 在正自然数中取最小值。每个 N 上遍历 Fin N 的全部简单图 C，单色副本可随 C 改选颜色和顶点嵌入。",
+      "scope_and_credit": "双色定义与 UCSD 正文及 Sudakov 引言一致，正整数约定由冻结双语假设明确。1975 年问题则对颜色数另行量化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "这个反例需要允许小边数。固定上游的最终全称量词允许略过每个有限的已知边数集合，要否证它需要任意大的反例。",
+      "clause": "universal-inequality-and-direction",
+      "conclusion": "三顶点路径的 Ramsey 数为三。四顶点完全图可染成红星与蓝三角形，两色都没有两边匹配。匹配的 Ramsey 数为五，故该例否证全称式。",
+      "definitions": "左侧是比较图 G 的双色对角 Ramsey 数，右侧是指定近完全图的同一种数值。两侧均沿用最小正整数和普通子图副本的约定。",
+      "dependencies": "路径的值来自三条边的鸽巢论证。匹配的值五来自 Cockayne 与 Lorimer 1975 年第 252 页定理的两色等长实例。",
+      "hypotheses": "见证可取 m=2、n=2、t=1、v=4，G 取两边匹配。它有两条边且无孤立顶点，H 根据构造是三顶点路径。",
+      "nonvacuity": "m=2 的实例给出真实失败。m=1 的单边图的 Ramsey 数二小于含孤立点的比较图的数值三，给出真实成立实例。",
+      "quantifiers": "全称量词覆盖所有边数、合法分解、顶点数和比较图。对其否定只需给出一组满足全部前提且严格反向的见证。",
+      "scope_and_credit": "Adenwalla 与 StijnC 记录两边反例，LouisD 记录其他匹配反例。它们可以回答冻结全称式，站内否证仍以相同目标的正式 CI 回执为准。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69f78ba54b1719931619f78888d6d41775fc486c7b3075bf4b6a199311f1d678",
+  "repository": "lean4human/L4H-20261214-012514-FBEA-NearCompleteGraphsMaximizeRamseyNumbers",
+  "reviewer_operation": "site-review-eNElsJvUrhX0biByuTZpGYAzrWrgtElZ_Z3xCmeVu_s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对第 545 题固定主句及其版本后，确认当前目标完整表达这一双色是非题。每张有限无孤立点简单图可按顶点数重标号。分解条件约束所有合规边数，指定构造包含零余数时的新顶点，任一合规反例足以否证整个全称命题。1975 年第 526 页还问最快增长分类，并给出多色三角数边的比较。1984 年第 11 页以 as complete as possible 表述猜想。UCSD 第 10 题最后给出添加新顶点的具体推广。固定 Formal Conjectures 声明另加充分大边数限定并以 sorry 收尾。Adenwalla 与 StijnC 的反例及可独立核对的匹配定理覆盖冻结全称式，截至所核固定原件未发现同目标的正式 Lean 否证回执。",
+  "source_digest": "8969bf78e8b6e840c47927155e1ce2860be65fb170bbdf6d9c76a92fde1725c1",
+  "target_id": "proposition"
+}
